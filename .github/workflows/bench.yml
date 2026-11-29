@@ -30,6 +30,11 @@ jobs:
             ~/.cargo/git/db/
             target/
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}-heaptrack
+      - name: Cache Node.js dependencies
+        uses: actions/cache@v6
+        with:
+          path: e2e/heaptrack/node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('e2e/heaptrack/package-lock.json', 'e2e/heaptrack/package.json') }}
       - name: Install heaptrack
         run: sudo apt-get install -y heaptrack
       - name: Build server && client
